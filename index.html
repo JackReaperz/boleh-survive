@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B0F17" />
+  <title>Boleh Survive? — 12-Month Malaysian Financial Survival</title>
+  <meta name="description" content="Can you survive 12 months on RM 4,500/month in Malaysia? A 3-minute financial decision-card game." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <main class="app-shell" id="appShell">
+    <!-- ==================== START SCREEN ==================== -->
+    <section class="screen screen-start active" id="startScreen" aria-label="Start Screen">
+      <div class="brand-pill">
+        <span class="pulse-dot"></span>
+        <span>3-Min Malaysian Money Sim</span>
+      </div>
+
+      <header class="hero">
+        <h1 class="hero-title">Boleh <span class="text-gradient">Survive?</span></h1>
+        <p class="hero-subtitle">
+          12 months. 12 real Malaysian curveballs. Start with <strong>RM 4,500/mo</strong> take-home pay and <strong>RM 6,000</strong> in emergency savings.
+        </p>
+      </header>
+
+      <div class="starter-stats-card">
+        <div class="starter-stat">
+          <span class="starter-label">Take-Home Pay</span>
+          <span class="starter-value">RM 4,500<small>/mo</small></span>
+        </div>
+        <div class="starter-divider"></div>
+        <div class="starter-stat">
+          <span class="starter-label">Starting Savings</span>
+          <span class="starter-value text-emerald">RM 6,000</span>
+        </div>
+        <div class="starter-divider"></div>
+        <div class="starter-stat">
+          <span class="starter-label">Base Living Cost</span>
+          <span class="starter-value">RM 3,400<small>/mo</small></span>
+        </div>
+      </div>
+
+      <!-- Mode Toggle -->
+      <div class="mode-selector" role="radiogroup" aria-label="Game Mode">
+        <button type="button" class="mode-option active" id="modeStandardBtn" data-mode="standard" aria-pressed="true">
+          <div class="mode-header">
+            <span class="mode-name">Standard Mode</span>
+            <span class="mode-badge">+RM 1,100/mo</span>
+          </div>
+          <p class="mode-desc">No extra protection buffer. Pure grit, budgeting, and employer perks.</p>
+        </button>
+
+        <button type="button" class="mode-option" id="modeSafetyBtn" data-mode="safety_net" aria-pressed="false">
+          <div class="mode-header">
+            <span class="mode-name">Safety Net Mode</span>
+            <span class="mode-badge badge-emerald">-RM 250/mo</span>
+          </div>
+          <p class="mode-desc">Protection Buffer active (+RM 850/mo surplus). Cushions major medical &amp; income shocks.</p>
+        </button>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-lg" id="startGameBtn">
+        <span>Start Month 1</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+
+      <p class="how-to-hint">Tap a choice or swipe cards left &amp; right. 100% private — nothing is stored.</p>
+
+      <footer class="compliance-footer">
+        Educational simulation using illustrative Malaysian scenarios. Not financial, Takaful, or insurance advice.
+      </footer>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section class="screen screen-game" id="gameScreen" aria-label="Gameplay Screen" hidden>
+      <!-- Top Bar -->
+      <header class="hud-header">
+        <div class="hud-top-row">
+          <div class="month-indicator">
+            <span class="month-pill" id="monthCounter">Month 1 / 12</span>
+            <span class="mode-pill" id="activeModeBadge">Standard</span>
+          </div>
+          <button type="button" class="icon-btn" id="restartTopBtn" title="Restart run" aria-label="Restart run">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="monthProgressBar" style="width: 8.33%"></div>
+        </div>
+
+        <!-- 3 Live HUD Stat Bars -->
+        <div class="hud-stats">
+          <div class="stat-box stat-cash">
+            <div class="stat-meta">
+              <span class="stat-title">Cash</span>
+              <span class="stat-num" id="hudCash">RM 6,000</span>
+            </div>
+            <div class="stat-bar-bg">
+              <div class="stat-bar-fill fill-cash" id="barCash" style="width: 50%"></div>
+            </div>
+          </div>
+
+          <div class="stat-box stat-peace">
+            <div class="stat-meta">
+              <span class="stat-title">Peace</span>
+              <span class="stat-num" id="hudPeace">75</span>
+            </div>
+            <div class="stat-bar-bg">
+              <div class="stat-bar-fill fill-peace" id="barPeace" style="width: 75%"></div>
+            </div>
+          </div>
+
+          <div class="stat-box stat-family">
+            <div class="stat-meta">
+              <span class="stat-title">Family</span>
+              <span class="stat-num" id="hudFamily">70</span>
+            </div>
+            <div class="stat-bar-bg">
+              <div class="stat-bar-fill fill-family" id="barFamily" style="width: 70%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cashflow-strip">
+          <span id="cashflowLabel">Monthly net surplus: <strong>+RM 1,100</strong></span>
+          <span class="debt-badge" id="debtStatusBadge" hidden>Debt Active</span>
+        </div>
+      </header>
+
+      <!-- Decision Card Stage -->
+      <div class="card-stage">
+        <article class="decision-card" id="decisionCard" aria-live="polite">
+          <div class="swipe-stamp stamp-left" id="stampLeft">OPTION A</div>
+          <div class="swipe-stamp stamp-right" id="stampRight">OPTION B</div>
+
+          <div class="card-top-meta">
+            <span class="card-month-tag" id="cardMonthTag">Jan · Family &amp; Budget</span>
+            <span class="card-shock-badge" id="cardShockBadge" hidden>⚡ Shock Event</span>
+          </div>
+
+          <h2 class="card-title" id="cardTitle">Loading scenario...</h2>
+          <p class="card-desc" id="cardDesc"></p>
+
+          <div class="card-safety-hint" id="cardSafetyHint" hidden>
+            <span class="shield-icon" aria-hidden="true">🛡️</span>
+            <span>Protection Buffer active — major shock costs will be cushioned.</span>
+          </div>
+
+          <div class="swipe-cue" aria-hidden="true">
+            <span>← Swipe or tap below →</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- 2 Clear Choice Buttons -->
+      <div class="choices-stack" id="choicesContainer">
+        <button type="button" class="choice-btn choice-a" id="choiceBtn0">
+          <div class="choice-content">
+            <span class="choice-label" id="choiceLabel0">Choice A</span>
+            <span class="choice-subtext" id="choiceSub0"></span>
+          </div>
+          <span class="choice-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button type="button" class="choice-btn choice-b" id="choiceBtn1">
+          <div class="choice-content">
+            <span class="choice-label" id="choiceLabel1">Choice B</span>
+            <span class="choice-subtext" id="choiceSub1"></span>
+          </div>
+          <span class="choice-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <footer class="compliance-footer">
+        Educational simulation using illustrative Malaysian scenarios. Not financial, Takaful, or insurance advice.
+      </footer>
+    </section>
+
+    <!-- ==================== END SCREEN ==================== -->
+    <section class="screen screen-end" id="endScreen" aria-label="Results Screen" hidden>
+      <!-- Screenshot-Ready Archetype Card -->
+      <div class="archetype-card" id="archetypeCard">
+        <div class="archetype-top">
+          <span class="archetype-kicker">BOLEH SURVIVE? · 12-MONTH REPORT</span>
+          <span class="archetype-mode-chip" id="endModeChip">Standard Mode</span>
+        </div>
+
+        <div class="archetype-emoji" id="endEmoji" aria-hidden="true">🧭</div>
+        <h2 class="archetype-title" id="endArchetypeTitle">The Calm Strategist</h2>
+        <p class="archetype-verdict" id="endArchetypeVerdict">You navigated 12 Malaysian months with cool discipline.</p>
+
+        <div class="end-metrics-grid">
+          <div class="end-metric">
+            <span class="end-metric-label">Months Survived</span>
+            <span class="end-metric-val" id="endMonths">12 / 12</span>
+          </div>
+          <div class="end-metric">
+            <span class="end-metric-label">Final Cash</span>
+            <span class="end-metric-val" id="endCash">RM 5,400</span>
+          </div>
+          <div class="end-metric">
+            <span class="end-metric-label">Peace of Mind</span>
+            <span class="end-metric-val" id="endPeace">78/100</span>
+          </div>
+          <div class="end-metric">
+            <span class="end-metric-label">Family Security</span>
+            <span class="end-metric-val" id="endFamily">82/100</span>
+          </div>
+        </div>
+
+        <div class="safety-summary-banner" id="endSafetySummary" hidden>
+          <strong>🛡️ Safety Net Impact:</strong> Cushioned <span id="endCashSaved">RM 0</span> in shock costs &amp; <span id="endPeaceSaved">+0</span> Peace of Mind (net of RM 250/mo buffer).
+        </div>
+      </div>
+
+      <!-- End Screen Action Buttons -->
+      <div class="end-actions">
+        <button type="button" class="btn btn-emerald btn-lg" id="replaySafetyBtn">
+          <span>🛡️ Replay With a Safety Net</span>
+        </button>
+
+        <button type="button" class="btn btn-secondary" id="shareResultBtn">
+          <span>Share My Result (WhatsApp)</span>
+        </button>
+
+        <a class="btn btn-whatsapp" id="whatsappCtaLink" href="#" target="_blank" rel="noopener noreferrer">
+          <span id="whatsappCtaText">Stress-test your real numbers with [YOUR_NAME]</span>
+        </a>
+
+        <button type="button" class="btn btn-ghost" id="replaySameModeBtn">
+          Play Again
+        </button>
+      </div>
+
+      <footer class="compliance-footer">
+        Educational simulation using illustrative Malaysian scenarios. Not financial, Takaful, or insurance advice.
+      </footer>
+    </section>
+  </main>
+
+  <!-- ==================== CONSEQUENCE POPUP MODAL ==================== -->
+  <div class="modal-backdrop" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle" hidden>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span class="modal-month" id="feedbackMonth">Month 1 Outcome</span>
+        <h3 class="modal-title" id="feedbackTitle">Decision Locked In</h3>
+      </div>
+
+      <p class="modal-body" id="feedbackText"></p>
+
+      <!-- Safety Net Cushion Callout -->
+      <div class="cushion-callout" id="cushionCallout" hidden>
+        <div class="cushion-header">🛡️ Safety Net Cushion Activated</div>
+        <p class="cushion-note" id="cushionNote"></p>
+        <div class="cushion-badges" id="cushionBadges"></div>
+      </div>
+
+      <!-- Exact Stat Deltas -->
+      <div class="delta-grid" id="deltaGrid"></div>
+
+      <div class="surplus-breakdown" id="surplusBreakdown"></div>
+
+      <button type="button" class="btn btn-primary btn-lg" id="nextMonthBtn">
+        Continue to Next Month
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== EMERGENCY DEBT / BROKE MODAL ==================== -->
+  <div class="modal-backdrop" id="brokeModal" role="dialog" aria-modal="true" aria-labelledby="brokeTitle" hidden>
+    <div class="modal-sheet modal-danger">
+      <div class="modal-header">
+        <span class="modal-month text-rose" id="brokeMonthLabel">Cash Below RM 0!</span>
+        <h3 class="modal-title" id="brokeTitle">Your Emergency Fund Just Ran Dry</h3>
+      </div>
+
+      <p class="modal-body" id="brokeBody">
+        Your account dipped to <strong id="brokeCashAmt">-RM 500</strong>. You can end the run here, or take a one-time high-stress emergency credit line to keep fighting.
+      </p>
+
+      <div class="modal-actions-stack">
+        <button type="button" class="btn btn-warning btn-lg" id="borrowBtn">
+          Take Emergency Credit (+RM 4,500 · -25 Peace · -15 Family)
+        </button>
+        <button type="button" class="btn btn-danger-outline" id="acceptBrokeBtn">
+          End Run Here (See My Archetype)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>Copied to clipboard!</div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

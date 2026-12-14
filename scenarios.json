@@ -1,0 +1,369 @@
+{
+  "meta": {
+    "title": "Boleh Survive?",
+    "currency": "RM",
+    "startingCash": 6000,
+    "monthlyTakeHome": 4500,
+    "baseLivingCost": 3400,
+    "safetyNetMonthlyCost": 250,
+    "startingPeace": 75,
+    "startingFamily": 70,
+    "emergencyBorrowAmount": 4500,
+    "emergencyBorrowPeaceDelta": -25,
+    "emergencyBorrowFamilyDelta": -15
+  },
+  "scenarios": [
+    {
+      "month": 1,
+      "monthLabel": "Jan",
+      "tag": "Family & Budget",
+      "shockType": null,
+      "title": "New Year, New Budget",
+      "description": "First paycheck of the year lands. Mak casually mentions pasar prices went up again, while your savings tracker is begging for discipline.",
+      "choices": [
+        {
+          "label": "Send RM 600 home & meal-prep",
+          "subtext": "Tighter lunches, happier parents",
+          "cash": -600,
+          "peace": 4,
+          "family": 10,
+          "feedback": "You batch-cooked chicken breast all month. Your wallet feels it slightly, but Mak's voice note makes it worth every sen."
+        },
+        {
+          "label": "Send RM 300 & keep a buffer",
+          "subtext": "Protect your cash early",
+          "cash": -300,
+          "peace": -3,
+          "family": -5,
+          "feedback": "Your savings stay healthier, though you feel a quiet pang of guilt whenever the family WhatsApp group mentions grocery bills."
+        }
+      ]
+    },
+    {
+      "month": 2,
+      "monthLabel": "Feb",
+      "tag": "Social Pressure",
+      "shockType": null,
+      "title": "Bestie's 5-Star KL Wedding",
+      "description": "Your uni bestie is tying the knot at a 5-star hotel. The group chat is flexing new outfits, hefty angpau rates, and a Langkawi after-party.",
+      "choices": [
+        {
+          "label": "Dinner only (RM 450 total)",
+          "subtext": "Skip the island after-party",
+          "cash": -450,
+          "peace": 2,
+          "family": 0,
+          "feedback": "You showed up, ate the braised abalone, and went home guilt-free. True friends understand a budget."
+        },
+        {
+          "label": "Go all-in + Langkawi trip",
+          "subtext": "RM 1,900 for the full vibe",
+          "cash": -1900,
+          "peace": 8,
+          "family": -4,
+          "feedback": "Unforgettable sunset pics for Instagram—and an unforgettable dent in your bank balance when you check on Monday."
+        }
+      ]
+    },
+    {
+      "month": 3,
+      "monthLabel": "Mar",
+      "tag": "Festive Season",
+      "shockType": null,
+      "title": "Balik Kampung & Raya Prep",
+      "description": "Highway tolls, duit raya for 18 nieces and nephews, festive baju, and open-house trays are all staring down your banking app.",
+      "choices": [
+        {
+          "label": "Cap budget at RM 1,400",
+          "subtext": "Reuse baju, modest duit raya",
+          "cash": -1400,
+          "peace": 5,
+          "family": 6,
+          "feedback": "Nobody noticed last year's baju once the rendang came out. You enjoyed the kampung warmth without a financial hangover."
+        },
+        {
+          "label": "Go big for the kampung vibe",
+          "subtext": "RM 3,200 for full festive flex",
+          "cash": -3200,
+          "peace": -4,
+          "family": 12,
+          "feedback": "You were the favorite auntie/uncle of the year! Your emergency fund, however, is quietly sweating."
+        }
+      ]
+    },
+    {
+      "month": 4,
+      "monthLabel": "Apr",
+      "tag": "Car Trouble",
+      "shockType": null,
+      "title": "The Federal Highway Shudder",
+      "description": "Your trusty daily car starts jerking in jam. The mechanic wipes his hands and says, \"Boss, gearbox solenoid and mounting—cannot drag.\"",
+      "choices": [
+        {
+          "label": "Fix properly with warranty",
+          "subtext": "RM 2,400 at trusted workshop",
+          "cash": -2400,
+          "peace": 6,
+          "family": 4,
+          "feedback": "Painful swipe, smooth drive. At least you won't be calling a tow truck in the middle of a downpour."
+        },
+        {
+          "label": "Cheap roadside patch-up",
+          "subtext": "RM 800 temporary fix",
+          "cash": -800,
+          "peace": -10,
+          "family": -5,
+          "feedback": "You saved RM 1,600 today, but every weird rattle on the highway now spikes your heart rate."
+        }
+      ]
+    },
+    {
+      "month": 5,
+      "monthLabel": "May",
+      "tag": "Side Hustle",
+      "shockType": null,
+      "title": "Weekend Freelance Hustle",
+      "description": "An ex-colleague offers a weekend project paying RM 1,500 extra this month—but it means zero rest days and skipping Sunday family dinners.",
+      "choices": [
+        {
+          "label": "Take the hustle (+RM 1,500)",
+          "subtext": "Stack cash, sacrifice rest",
+          "cash": 1500,
+          "peace": -10,
+          "family": -8,
+          "feedback": "Your bank balance loves the RM 1,500 boost, though your eyebags now have their own postcode and family misses you."
+        },
+        {
+          "label": "Pass & recharge with family",
+          "subtext": "RM 0 extra, protect burnout",
+          "cash": 0,
+          "peace": 8,
+          "family": 8,
+          "feedback": "Slow Sunday makan with the family resets your battery. No extra cash, but your sanity is intact."
+        }
+      ]
+    },
+    {
+      "month": 6,
+      "monthLabel": "Jun",
+      "tag": "Medical Inflation",
+      "shockType": "medical",
+      "title": "15% Medical Cost Jump",
+      "description": "A nasty dengue scare lands you in a private clinic for blood panels and IV drips. Fees jumped 15% from last year—medical inflation hits hard.",
+      "choices": [
+        {
+          "label": "Private clinic fast-track",
+          "subtext": "RM 1,650 for quick IV care",
+          "cash": -1650,
+          "peace": -4,
+          "family": 0,
+          "feedback": "You recovered quickly in comfort, though seeing a RM 1,650 outpatient bill stings.",
+          "safetyNet": {
+            "cashSaved": 1350,
+            "peaceSaved": 8,
+            "note": "Protection Buffer absorbed RM 1,350 of the private bill—you only paid RM 300 out-of-pocket."
+          }
+        },
+        {
+          "label": "Queue at public clinic",
+          "subtext": "RM 50 fee, 6-hour wait",
+          "cash": -50,
+          "peace": -12,
+          "family": -4,
+          "feedback": "You preserved your cash, but sitting through a 6-hour wait while dizzy and feverish drained your energy.",
+          "safetyNet": {
+            "cashSaved": 0,
+            "peaceSaved": 4,
+            "note": "You chose the public queue, while your Protection Buffer covered follow-up lab monitoring."
+          }
+        }
+      ]
+    },
+    {
+      "month": 7,
+      "monthLabel": "Jul",
+      "tag": "Coverage Gap",
+      "shockType": "medical",
+      "title": "Company Card Hits Sub-Limit",
+      "description": "A torn knee ligament from futsal needs day surgery. Your employer medical card covers part of it, but hits an annual sub-limit and co-payment—leaving a RM 4,200 gap.",
+      "choices": [
+        {
+          "label": "Pay RM 4,200 gap for surgery",
+          "subtext": "Fix it immediately",
+          "cash": -4200,
+          "peace": -10,
+          "family": -5,
+          "feedback": "Surgery went smoothly, but realizing how fast a company card sub-limit maxes out was a brutal wake-up call.",
+          "safetyNet": {
+            "cashSaved": 3700,
+            "peaceSaved": 14,
+            "note": "Protection Buffer bridged the employer sub-limit gap—saving you RM 3,700 in cash and major stress."
+          }
+        },
+        {
+          "label": "Wait on public list + braces",
+          "subtext": "RM 600 meds, months of limping",
+          "cash": -600,
+          "peace": -18,
+          "family": -8,
+          "feedback": "Your savings survived the hit, but limping through commutes for months takes a heavy toll on your mood.",
+          "safetyNet": {
+            "cashSaved": 400,
+            "peaceSaved": 10,
+            "note": "Protection Buffer covered RM 400 in private physio sessions while you waited."
+          }
+        }
+      ]
+    },
+    {
+      "month": 8,
+      "monthLabel": "Aug",
+      "tag": "Lifestyle Creep",
+      "shockType": null,
+      "title": "Phone Battery & BNPL FOMO",
+      "description": "Your 4-year-old phone dies by 2pm every day. Everyone at lunch is flexing the new flagship on \"0% easy installments.\"",
+      "choices": [
+        {
+          "label": "Swap battery for RM 250",
+          "subtext": "Boring, effective, debt-free",
+          "cash": -250,
+          "peace": 4,
+          "family": 2,
+          "feedback": "Fresh battery, zero installment traps. Your future self sends a quiet high-five."
+        },
+        {
+          "label": "Buy new flagship (RM 3,600)",
+          "subtext": "Treat yourself outright",
+          "cash": -3600,
+          "peace": 5,
+          "family": -8,
+          "feedback": "Silky 120Hz screen and crisp camera—just don't open your banking app on it for a week."
+        }
+      ]
+    },
+    {
+      "month": 9,
+      "monthLabel": "Sep",
+      "tag": "Family Shock",
+      "shockType": "family_medical",
+      "title": "Unexpected Family Hospitalization",
+      "description": "Ayah is rushed to the ER with chest tightness and needs a 4-day ward stay and angiogram. Siblings are stretched thin and look to you for the upfront deposit.",
+      "choices": [
+        {
+          "label": "Cover RM 4,800 private ward",
+          "subtext": "Immediate specialist care",
+          "cash": -4800,
+          "peace": -12,
+          "family": 12,
+          "feedback": "Ayah gets immediate specialist care and stabilizes quickly. Family is relieved, though your cash cushion just took a massive hit.",
+          "safetyNet": {
+            "cashSaved": 4000,
+            "peaceSaved": 15,
+            "note": "Family Protection Buffer covered RM 4,000 of the admission deposit—letting you focus on Ayah, not the bill."
+          }
+        },
+        {
+          "label": "Split & transfer to gov ward",
+          "subtext": "RM 1,500 share, longer wait",
+          "cash": -1500,
+          "peace": -14,
+          "family": -6,
+          "feedback": "You kept your finances afloat by splitting costs and transferring wards, though the family WhatsApp group got tense.",
+          "safetyNet": {
+            "cashSaved": 1000,
+            "peaceSaved": 10,
+            "note": "Protection Buffer eased RM 1,000 in specialist consults and post-discharge medication."
+          }
+        }
+      ]
+    },
+    {
+      "month": 10,
+      "monthLabel": "Oct",
+      "tag": "Income Shock",
+      "shockType": "income_loss",
+      "title": "3-Month Unpaid Recovery Gap",
+      "description": "Post-op complications force strict doctor-ordered rest. Your paid medical leave runs dry, leaving a brutal unpaid income gap while rent and bills keep rolling in.",
+      "choices": [
+        {
+          "label": "Take full unpaid recovery",
+          "subtext": "Burn RM 5,200 from savings",
+          "cash": -5200,
+          "peace": -10,
+          "family": -6,
+          "feedback": "You healed properly, but watching RM 5,200 evaporate while no paycheck arrives is genuinely scary.",
+          "safetyNet": {
+            "cashSaved": 4200,
+            "peaceSaved": 16,
+            "note": "Income-Loss Buffer replaced RM 4,200 of your unpaid gap so bills stayed paid while you recovered."
+          }
+        },
+        {
+          "label": "Force yourself back early",
+          "subtext": "RM 1,800 loss, heavy burnout",
+          "cash": -1800,
+          "peace": -22,
+          "family": -12,
+          "feedback": "You dragged yourself back to your desk half-recovered. Less cash lost, but your health and peace of mind took a beating.",
+          "safetyNet": {
+            "cashSaved": 1400,
+            "peaceSaved": 12,
+            "note": "Income-Loss Buffer cushioned RM 1,400 of your reduced hours so you didn't have to overwork as hard."
+          }
+        }
+      ]
+    },
+    {
+      "month": 11,
+      "monthLabel": "Nov",
+      "tag": "Monsoon & Bills",
+      "shockType": null,
+      "title": "Road Tax & Flash Flood Detour",
+      "description": "Monsoon season strikes. Annual car road tax and renewal land the same week flash floods force Grab rides and door-seal repairs.",
+      "choices": [
+        {
+          "label": "Renew & fix cleanly (RM 1,450)",
+          "subtext": "No shortcuts in flood season",
+          "cash": -1450,
+          "peace": 4,
+          "family": 4,
+          "feedback": "Car is road-legal and dry inside. Boring adulting, zero drama."
+        },
+        {
+          "label": "Bare minimum & delay seals",
+          "subtext": "RM 700 now, damp carpet risk",
+          "cash": -700,
+          "peace": -8,
+          "family": -6,
+          "feedback": "You saved RM 750, though your car now smells faintly like wet socks after every storm."
+        }
+      ]
+    },
+    {
+      "month": 12,
+      "monthLabel": "Dec",
+      "tag": "Final Stretch",
+      "shockType": null,
+      "title": "Year-End Bonus & Reflection",
+      "description": "You made it to December! A modest RM 1,500 bonus lands. Everyone's booking year-end flights—what's your final move?",
+      "choices": [
+        {
+          "label": "Bank the RM 1,500 bonus",
+          "subtext": "Lock in your runway",
+          "cash": 1500,
+          "peace": 10,
+          "family": 8,
+          "feedback": "Disciplined finish! You celebrate with a solid steamboat dinner and a much stronger financial cushion."
+        },
+        {
+          "label": "Bali year-end escape (-RM 1,800)",
+          "subtext": "Spend bonus + RM 1,800 savings",
+          "cash": -1800,
+          "peace": 12,
+          "family": -4,
+          "feedback": "Beach clubs and sunset vibes after a wild year—just hope January starts gently!"
+        }
+      ]
+    }
+  ]
+}
